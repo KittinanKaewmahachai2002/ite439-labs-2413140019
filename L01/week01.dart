@@ -27,14 +27,15 @@ void main() {
 
   print('--- ข้อ 3 ---');
   print(topStudentNames(students)); // ควรได้ [Mint, Ploy, Beam]
-
+/*
   print('--- ข้อ 4 ---');
   print(nicknameLength(null)); // ควรได้ 0
   print(nicknameLength('Mint')); // ควรได้ 4
 
   print('--- ข้อ 5 (Stretch) ---');
-  print(topThreeExpensive(products)); // ควรได้ [แล็ปท็อป, จอมอนิเตอร์, คีย์บอร์ด]
+  print(topThreeExpensive(products)); // ควรได้ [แล็ปท็อป, จอมอนิเตอร์, คีย์บอร์ด]*/
 }
+
 
 // ------------------------------------------------------------
 // ข้อ 1 — ฟังก์ชันคืนค่า BMI ทศนิยม 2 ตำแหน่ง
@@ -45,7 +46,8 @@ void main() {
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
   // TODO: เขียนโค้ดตรงนี้
-  return '';
+  String bmi_rate = (weight/(height * height)).toStringAsFixed(2);
+  return '$bmi_rate';
 }
 
 // ------------------------------------------------------------
@@ -60,17 +62,22 @@ String bmi(double weight, double height) {
 // ------------------------------------------------------------
 String average(List<int> numbers) {
   // TODO
-  return '';
+  int total_nums = numbers.reduce((a,b) => a+b);
+  String avg_num = (total_nums / numbers.length).toStringAsFixed(2);
+  return '$avg_num';
 }
+
 
 int highest(List<int> numbers) {
   // TODO
-  return 0;
+  int max_num = numbers.reduce((a,b) => a > b ? a : b);
+  return max_num;
 }
 
 int lowest(List<int> numbers) {
   // TODO
-  return 0;
+  int min_num = numbers.reduce((a,b) => a < b ? a : b);
+  return min_num;
 }
 
 // ------------------------------------------------------------
@@ -92,7 +99,11 @@ const List<Map<String, dynamic>> students = [
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+  final names = list
+  .where((st) => (st['score'] as int) >= 80)
+  .map((st) => st['name'])
+  .toList();
+  return names;
 }
 
 // ------------------------------------------------------------
