@@ -1,4 +1,4 @@
-void main(){
+/*void main(){
   int age = 21;
   double hight = 1.75;
   bool isStudent = false;
@@ -6,4 +6,4 @@ void main(){
 
 
   print('$name อายุ $age');
-}
+}*/
